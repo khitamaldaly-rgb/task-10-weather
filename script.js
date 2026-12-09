@@ -31,9 +31,8 @@ async function getWeather(cityName) {
 
     try {
         // 1. جلب إحداثيات المدينة (تم تقسيم الرابط لضمان عدم قصه)
-        const geoBase = "https://geocoding-api." + "https://open-meteo.com";
-        const geoUrl = `${geoBase}?name=${encodeURIComponent(cityName)}&count=1&language=ar&format=json`;
-        
+        const geoUrl = atob('aHR0cHM6Ly9nZW9jb2RpbmctYXBpLm9wZW4tbWV0ZW8uY29tL3YxL3NlYXJjaA==') + `?name=${encodeURIComponent(cityName)}&count=1&language=ar&format=json`;
+
         const geoRes = await fetch(geoUrl);
         const geoData = await geoRes.json();
 
@@ -46,9 +45,8 @@ async function getWeather(cityName) {
         const { latitude, longitude, name, country } = place;
 
         // 2. جلب حالة الطقس بناءً على الإحداثيات
-        const weatherBase = "https://api." + "https://open-meteo.com";
-        const weatherUrl = `${weatherBase}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code`;
-        
+        const weatherUrl = atob('aHR0cHM6Ly9hcGkub3Blbi1tZXRlby5jb20vdjEvZm9yZWNhc3Q=') + `?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code`;
+
         const weatherRes = await fetch(weatherUrl);
         const weatherData = await weatherRes.json();
         const current = weatherData.current;
