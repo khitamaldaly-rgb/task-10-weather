@@ -1,0 +1,166 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #131622;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* الترويسة */
+.header {
+    background-color: #191d2d;
+    padding: 30px 40px 25px;
+    border-bottom: 3px solid #f5b800;
+}
+
+.header h1 {
+    color: #f5b800;
+    font-size: 26px;
+    margin-bottom: 6px;
+}
+
+.header p {
+    color: #a0a6b8;
+    font-size: 14px;
+}
+
+/* المحتوى الرئيسي */
+.container {
+    flex: 1;
+    width: 100%;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* شريط البحث */
+.search-box {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    flex: 1;
+    background-color: #1c2030;
+    border: 1px solid #30364d;
+    border-radius: 10px;
+    padding: 15px 20px;
+    color: #ffffff;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.search-box input::placeholder {
+    color: #6c738a;
+}
+
+.search-box input:focus {
+    border-color: #f5b800;
+}
+
+.search-box button {
+    background-color: #f5b800;
+    color: #131622;
+    border: none;
+    border-radius: 10px;
+    padding: 0 35px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.search-box button:hover {
+    background-color: #e0a800;
+}
+
+/* عمليات البحث الأخيرة */
+.recent-section {
+    margin-bottom: 30px;
+}
+
+.recent-label {
+    display: block;
+    color: #6c738a;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.recent-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.recent-item {
+    background-color: #1c2030;
+    border: 1px solid #30364d;
+    color: #d1d5e0;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.recent-item:hover {
+    border-color: #f5b800;
+    color: #f5b800;
+}
+
+/* بطاقة الطقس */
+.weather-card {
+    background-color: #1c2030;
+    border: 1px solid #30364d;
+    border-radius: 14px;
+    padding: 30px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+.weather-card h2 {
+    color: #f5b800;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.temp {
+    font-size: 48px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.details {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+    color: #a0a6b8;
+    font-size: 15px;
+}
+
+.error-msg {
+    color: #ff6b6b;
+    font-size: 16px;
+}
+
+/* التذييل */
+.footer {
+    text-align: center;
+    padding: 25px;
+    color: #6c738a;
+    font-size: 13px;
+}
