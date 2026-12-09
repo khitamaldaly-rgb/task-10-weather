@@ -90,17 +90,46 @@ function saveCity(city) {
     renderRecentCities();
 }
 
-// عرض أزرار عمليات البحث الأخيرة
+// دالة حذف مدينة محددة من التخزين المحلي
+function deleteCity(cityToDelete) {
+    recentCities = recentCities.filter(c => c !== cityToDelete);
+    localStorage.setItem('recentWeatherCities', JSON.stringify(recentCities));
+    renderRecentCities();
+}
+
+// عرض أزرار عمليات البحث الأخيرة مع زر الحذف (×)
 function renderRecentCities() {
     recentSearchesContainer.innerHTML = '';
     recentCities.forEach(city => {
         const btn = document.createElement('button');
         btn.className = 'recent-item';
-        btn.textContent = city;
+        btn.style.display = 'inline-flex';
+        btn.style.alignItems = 'center';
+        btn.style.gap = '8px';
+
+        const cityText = document.createElement('span');
+        cityText.textContent = city;
+
+        const deleteSpan = document.createElement('span');
+        deleteSpan.textContent = '×';
+        deleteSpan.title = 'حذف';
+        deleteSpan.style.color = '#ff6b6b';
+        deleteSpan.style.fontWeight = 'bold';
+        deleteSpan.style.fontSize = '16px';
+        deleteSpan.style.padding = '0 4px';
+
+        deleteSpan.addEventListener('click', (e) => {
+            e.stopPropagation();
+            deleteCity(city);
+        });
+
         btn.addEventListener('click', () => {
             cityInput.value = city;
             getWeather(city);
         });
+
+        btn.appendChild(cityText);
+        btn.appendChild(deleteSpan);
         recentSearchesContainer.appendChild(btn);
     });
 }
