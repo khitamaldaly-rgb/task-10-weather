@@ -66,9 +66,8 @@ async function getWeather(cityName) {
         saveCity(name);
 
     } catch (error) {
-        weatherResult.innerHTML = `<p class="error-msg">حدث خطأ في الاتصال بالشبكة. حاول مرة أخرى.</p>`;
+        weatherResult.innerHTML = `<p class="error-msg">${error.message}</p>`;
     }
-}
 
 // ترجمة رمز الطقس إلى وصف عربي
 function getWeatherDescription(code) {
