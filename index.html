@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المهمة 01 - تطبيق الطقس</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>المهمة 01 - تطبيق الطقس</h1>
+        <p>الأسبوع 10 — واجهة Fetch API والتخزين المحلي (localStorage)</p>
+    </header>
+
+    <main class="container">
+        <!-- صندوق البحث -->
+        <div class="search-box">
+            <input type="text" id="cityInput" placeholder="اكتب اسم المدينة (مثلاً: London أو Gaza أو Tokyo)...">
+            <button id="searchBtn">بحث</button>
+        </div>
+
+        <!-- عمليات البحث الأخيرة -->
+        <div class="recent-section">
+            <span class="recent-label">عمليات البحث الأخيرة</span>
+            <div id="recentSearches" class="recent-list"></div>
+        </div>
+
+        <!-- عرض حالة التحميل أو الخطأ أو النتيجة -->
+        <div id="weatherResult" class="weather-card hidden"></div>
+    </main>
+
+    <footer class="footer">
+        <p>جامعة الأقصى — تصميم وإدارة مواقع الإنترنت 1</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
